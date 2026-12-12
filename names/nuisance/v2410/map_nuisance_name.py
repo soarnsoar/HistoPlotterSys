@@ -1469,43 +1469,6 @@
         }
     },
 
-    ##----charge det of other flav----##
-
-    "bChargeDet_OtherFlav-1_bChargeID0_bin__YEAR__": {
-        "0": {
-            "Up": ["ChargeDet_bChargeID0_lminus___YEAR__","Up"],
-            "Down": ["ChargeDet_bChargeID0_lminus___YEAR__","Down"]
-        }
-    },
-    "bChargeDet_OtherFlav1_bChargeID0_bin__YEAR__": {
-        "0": {
-            "Up": ["ChargeDet_bChargeID0_lplus___YEAR__","Up"],
-            "Down": ["ChargeDet_bChargeID0_lplus___YEAR__","Down"]
-        }
-    },
-
-    "bChargeDet_OtherFlav-4_bChargeID0_bin__YEAR__": {
-        "0": {
-            "Up": ["ChargeDet_bChargeID0_lminus___YEAR__","Up"],
-            "Down": ["ChargeDet_bChargeID0_lminus___YEAR__","Down"]
-        }
-    },
-    "bChargeDet_OtherFlav4_bChargeID0_bin__YEAR__": {
-        "0": {
-            "Up": ["ChargeDet_bChargeID0_lplus___YEAR__","Up"],
-            "Down": ["ChargeDet_bChargeID0_lplus___YEAR__","Down"]
-        }
-    },
-    
-
-    "bChargeDet_OtherFlav0_bChargeID0_bin__YEAR__": {
-        "0": {
-            "Up": ["ChargeDet_bChargeID0_gothers___YEAR__","Up"],
-            "Down": ["ChargeDet_bChargeID0_gothers___YEAR__","Down"]
-        }
-    },
-
-
     
 
     
@@ -1673,8 +1636,8 @@
     for flav, suffix in [
         (-1, "lminus"),
         (1, "lplus"),
-        (-4, "lminus"),
-        (4, "lplus"),
+        (-4, "cminus"),
+        (4, "cplus"),
         (0, "gothers")
     ]
 }
