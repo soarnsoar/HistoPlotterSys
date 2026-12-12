@@ -1468,6 +1468,47 @@
             "Down": ["lumi1718_correlated","Down"]
         }
     },
+
+    ##----charge det of other flav----##
+
+    "bChargeDet_OtherFlav-1_bChargeID0_bin__YEAR__": {
+        "0": {
+            "Up": ["ChargeDet_bChargeID0_lminus___YEAR__","Up"],
+            "Down": ["ChargeDet_bChargeID0_lminus___YEAR__","Down"]
+        }
+    },
+    "bChargeDet_OtherFlav1_bChargeID0_bin__YEAR__": {
+        "0": {
+            "Up": ["ChargeDet_bChargeID0_lplus___YEAR__","Up"],
+            "Down": ["ChargeDet_bChargeID0_lplus___YEAR__","Down"]
+        }
+    },
+
+    "bChargeDet_OtherFlav-4_bChargeID0_bin__YEAR__": {
+        "0": {
+            "Up": ["ChargeDet_bChargeID0_lminus___YEAR__","Up"],
+            "Down": ["ChargeDet_bChargeID0_lminus___YEAR__","Down"]
+        }
+    },
+    "bChargeDet_OtherFlav4_bChargeID0_bin__YEAR__": {
+        "0": {
+            "Up": ["ChargeDet_bChargeID0_lplus___YEAR__","Up"],
+            "Down": ["ChargeDet_bChargeID0_lplus___YEAR__","Down"]
+        }
+    },
+    
+
+    "bChargeDet_OtherFlav0_bChargeID0_bin__YEAR__": {
+        "0": {
+            "Up": ["ChargeDet_bChargeID0_gothers___YEAR__","Up"],
+            "Down": ["ChargeDet_bChargeID0_gothers___YEAR__","Down"]
+        }
+    },
+
+
+    
+
+    
 }|{ ### btagChargedAsym
     "btagChargedAsym"+PT+ETA+"__YEAR__":{
         '0':{
@@ -1621,7 +1662,19 @@
     for bchargeid in [0,1,2,3,4,5]
     for binidx in range(0,100)
     for systype in ['Corr','UnCorrPlus','UnCorrMinus']
+}| {
+    f"bChargeDet_OtherFlav{flav}_bChargeID{i}_bin__YEAR__": {
+        '0': {
+            "Up": [f"ChargeDet_bChargeID{i}_{suffix}___YEAR__", "Up"],
+            "Down": [f"ChargeDet_bChargeID{i}_{suffix}___YEAR__", "Down"]
+        }
+    }
+    for i in range(6)
+    for flav, suffix in [
+        (-1, "lminus"),
+        (1, "lplus"),
+        (-4, "lminus"),
+        (4, "lplus"),
+        (0, "gothers")
+    ]
 }
-
-
-
