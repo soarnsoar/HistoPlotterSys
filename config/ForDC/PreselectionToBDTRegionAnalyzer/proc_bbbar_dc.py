@@ -51,14 +51,14 @@
 
 
     ("DYbminus",{
-        "procs":['DY_b'],
+        "procs":['DY_1b'],
         "color":61,
         "name":"DY b^{-}",
         "IsSig":True,
     }),
 
     ("DYbplus",{
-        "procs":['DY_bbar'],
+        "procs":['DY_1bbar'],
         "color":99,
         "name":"DY b^{+}",
         "IsSig":True,
