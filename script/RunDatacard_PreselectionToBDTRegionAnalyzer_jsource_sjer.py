@@ -127,7 +127,8 @@ if __name__ == '__main__':
     #suffix="runSys__jetpuid_loose__use_beffasym__newlepveto__bdt2608.2__bdtcut__apply_chargeid_eff_corr__apply_chargeid_acc_corr__"
     suffix="runSys__jetpuid_loose__use_beffasym__newlepveto__bdt2608.2__bdtcut__apply_chargeid_corrs__jsource__sjer__"
     #AllEvents__muH__high_peak
-    rapidity_regions=["broad","high_peak","low_peak","mid_peak",'']
+    #rapidity_regions=["broad","high_peak","low_peak","mid_peak",'']
+    rapidity_regions=['']### rapidity binning -> rsuffix
     bchargeids=["muH","muL","eH","eL","jH","jOthers",'']
     cutlist=[]
     for rapidity_region in rapidity_regions:
