@@ -1626,7 +1626,7 @@
     for binidx in range(0,100)
     for systype in ['Corr','UnCorrPlus','UnCorrMinus']
 }| {
-    f"bChargeDet_OtherFlav{flav}_bChargeID{i}_bin__YEAR__": {
+    f"bChargeDet_OtherFlav{flav}_bChargeID{i}_uncorrel__YEAR__": {
         '0': {
             "Up": [f"ChargeDet_bChargeID{i}_{suffix}___YEAR__", "Up"],
             "Down": [f"ChargeDet_bChargeID{i}_{suffix}___YEAR__", "Down"]
@@ -1640,4 +1640,13 @@
         (4, "cplus"),
         (0, "gothers")
     ]
+}| {
+    f"bChargeDet_OtherFlav_bChargeID{i}_correl__YEAR__": {
+        '0': {
+            "Up": [f"ChargeDet_bChargeID{i}_corr___YEAR__", "Up"],
+            "Down": [f"ChargeDet_bChargeID{i}_corr___YEAR__", "Down"]
+        }
+    }
+    for i in range(6)
 }
+
