@@ -15,7 +15,7 @@ def OpenDictFile(_path,YEAR=""):
 
 
     
-    if alllines.startswith("["):
+    if alllines.startswith("[") or alllines.startswith("("):
 
         ret=eval("OrderedDict("+alllines+")")
 
