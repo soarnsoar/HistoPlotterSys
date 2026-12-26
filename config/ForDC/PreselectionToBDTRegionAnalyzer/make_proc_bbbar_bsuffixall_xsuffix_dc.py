@@ -41,6 +41,7 @@ for proc in subprocnames:
     for subproc in subprocs:
 
         dict_proc[proc]['procs'].append(subproc+"_") ## not a b incuded event
+        dict_proc[proc]['color']=8
                 
     
     ##---b-induced event
