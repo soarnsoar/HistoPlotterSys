@@ -249,6 +249,14 @@ class JHDatacard:
             _hup.SetBinContent(ibin,ynom+dyplus)
             _hdown.SetBinContent(ibin,ynom-dyminus)
         return _hup,_hdown
+    def CheckEmptyHist(self,_h):
+        _Nbins=_h.GetNbinsX()
+        #IsEmpty=True
+        for i in range(1,_Nbins+1):
+            this_y=_h.GetBinContent(i)
+            if this_y!=0:return False
+
+        return True
     def RunWithSKFlatOutput(self,Year,AnalyzerName,cut,x,procpath,suffix):
         ##
         print("<RunWithSKFlatOutput>")
@@ -282,6 +290,10 @@ class JHDatacard:
             print("Proc==>",proc)
             if proc=="Data" : continue
             ##Add nominal
+            IsEmptyNominal=self.CheckEmptyHist(self.plotter.HistColl[proc].GetHist())
+            if IsEmptyNominal :
+                print(f'!! {proc} is empty. Skip!!')
+                continue
             self.AddShape(proc,"nom","nom",self.plotter.HistColl[proc].GetHist())
             if self.IsPseudoExp:
                 self.observation+=self.plotter.HistColl[proc].GetHist().Integral()
@@ -532,6 +544,10 @@ class JHDatacard:
 
 
         for proc in self.plotter.myreader.ProcConf:
+            IsEmptyNominal=self.CheckEmptyHist(self.plotter.HistColl[proc].GetHist())
+            if IsEmptyNominal :
+                #print(f'!! {proc} is empty. Skip!!')
+                continue
             IsSig=False
             IsData=False
             if "IsSig" in self.plotter.myreader.ProcConf[proc]:
